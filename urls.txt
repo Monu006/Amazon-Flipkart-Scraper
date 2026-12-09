@@ -1,0 +1,2 @@
+# One Amazon.in product link (or ASIN) per line
+https://www.amazon.in/dp/B0XXXXXXXX

@@ -1,0 +1,28 @@
+== 1. Code edits found in your files ==
+  OK       amazon_reviews/config.py: Config has cdp_url
+  OK       amazon_reviews/urls.py: reviews link uses /portal/customer-reviews/
+  OK       amazon_reviews/urls.py: no ',,' typo
+  OK       amazon_reviews/parser.py: review selector is NOT limited to div (old)
+  OK       amazon_reviews/parser.py: selector matches [data-hook="review"]
+  OK       amazon_reviews/parser.py: knows the show-more button
+  OK       amazon_reviews/browser.py: has reviews_html_from()
+  OK       amazon_reviews/browser.py: has show_more()
+  OK       amazon_reviews/browser.py: has snapshot()
+  OK       amazon_reviews/browser.py: no garbled '-> list"""' line
+  OK       amazon_reviews/scraper.py: has _load_more()
+  OK       amazon_reviews/scraper.py: reads blocks with reviews_html_from
+  -> all edits present
+
+== 2. Live page check ==
+  opening: https://www.amazon.in/portal/customer-reviews/B09BL1CLYF/?ie=UTF8&reviewerType=all_reviews&sortBy=recent
+  final URL : https://www.amazon.in/portal/customer-reviews/B09BL1CLYF/
+  title     : Amazon.in:Customer reviews: Dabur Organic Honey - 500g | Pure and Natural | NPOP Organic C
+  [data-hook=review] blocks : 10
+    of which <li>           : 10
+    of which <div>          : 0
+  'Show more reviews' button : 1
+  sign-in form on page       : 0
+  captcha form on page       : 0
+  blocks read by the browser : 10
+  reviews your parser reads  : 10
+  first review -> id=R2NTVH46W19623 date=2026-10-27 rating=5.0 verified=True country=India

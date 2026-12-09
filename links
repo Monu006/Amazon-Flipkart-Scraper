@@ -1,0 +1,39 @@
+(.venv) PS E:\Dabur\Amazon_reviews> python collect_review_links.py all_links.txt --limit 5
+1 link(s) to look at. Output: flipkart_review_links.xlsx
+[1/1] all_links.txt -> Invalid link  (not a Flipkart link (all_links.txt))
+Traceback (most recent call last):
+  File "E:\Dabur\Amazon_reviews\collect_review_links.py", line 83, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "E:\Dabur\Amazon_reviews\collect_review_links.py", line 53, in main
+    summary = collect(items, session, args.out, pause=(args.pause_min, args.pause_max), save_every=max(1, args.save_every),
+                      retry_no_link=args.retry_no_link, limit=args.limit, log=lambda t: print(t, flush=True))
+  File "E:\Dabur\Amazon_reviews\flipkart_reviews\collector.py", line 345, in collect
+    rows = save()
+  File "E:\Dabur\Amazon_reviews\flipkart_reviews\collector.py", line 305, in save
+    path, backup = write_records(out_path, rows)
+                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "E:\Dabur\Amazon_reviews\flipkart_reviews\collector.py", line 212, in write_records
+    with pd.ExcelWriter(tmp, engine="openpyxl") as writer:
+         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Dabur\Amazon_reviews\.venv\Lib\site-packages\pandas\io\excel\_openpyxl.py", line 58, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        path,
+        ^^^^^
+    ...<3 lines>...
+        engine_kwargs=engine_kwargs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Dabur\Amazon_reviews\.venv\Lib\site-packages\pandas\io\excel\_base.py", line 1341, in __init__
+    self._handles = get_handle(
+                    ~~~~~~~~~~^
+        path, mode, storage_options=storage_options, is_text=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\Dabur\Amazon_reviews\.venv\Lib\site-packages\pandas\io\common.py", line 954, in get_handle
+    handle = open(handle, ioargs.mode)
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\flipkart_review_links.xlsx'
+(.venv) PS E:\Dabur\Amazon_reviews> 

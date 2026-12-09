@@ -1,0 +1,12 @@
+test_all_12_samples_and_two_month_classification (test_flipkart_regression.DiagnosticExtractionTests.test_all_12_samples_and_two_month_classification) ... ok
+test_representative_fields (test_flipkart_regression.DiagnosticExtractionTests.test_representative_fields) ... ok
+test_backup_callback_is_preserved (test_flipkart_regression.ScraperControlFlowTests.test_backup_callback_is_preserved) ... ok
+test_empty_page_two_is_failure_not_end_of_list (test_flipkart_regression.ScraperControlFlowTests.test_empty_page_two_is_failure_not_end_of_list) ... ok
+test_existing_speed_and_collection_defaults_are_preserved (test_flipkart_regression.ScraperControlFlowTests.test_existing_speed_and_collection_defaults_are_preserved) ... ok
+test_four_sorts_and_cross_sort_dedup_are_preserved (test_flipkart_regression.ScraperControlFlowTests.test_four_sorts_and_cross_sort_dedup_are_preserved) ... ok
+test_out_of_range_cards_are_not_parse_failures_or_saved (test_flipkart_regression.ScraperControlFlowTests.test_out_of_range_cards_are_not_parse_failures_or_saved) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 79.257s
+
+OK

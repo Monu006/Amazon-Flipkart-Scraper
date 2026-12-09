@@ -1,0 +1,31 @@
+# Amazon local data/session
+chrome_profile/
+browser_profile/
+browser_profile_chrome/
+output/
+debug/
+
+#
+PortableGit/
+PortableGit-*.exe
+PortableGit-*.7z.exe
+
+# Flipkart local data
+output_flipkart/
+debug_flipkart/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Generated files
+*.db
+*.db.*ak
+*.xlsx
+*.log
+
+# Diagnostic file*
+portal_inspect.json*diagnose_report.txt
+flipkart_inspect*.json
+sort_*.json
