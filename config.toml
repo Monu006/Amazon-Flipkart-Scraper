@@ -1,60 +1,63 @@
-# Amazon.in review scraper - settings
-# 0 means "no limit" for every numeric limit below.
+# Amazon.in review scraper - settings: 6-hour / ~10,000-review preset (v3)
+# Save as config.toml next to app.py. 0 means "no limit" for every numeric limit below.
+# Plan (estimates, not tested on live Amazon): ~1,650-2,000 page loads at ~13 s per page.
 
 [settings]
 marketplace_domain = "www.amazon.in"
 
 # ---------------------------------------------------------------- Browser
-cdp_url = "http://127.0.0.1:9222"       # your own Chrome started with start_chrome.bat (leave as is)
-profile_dir = "browser_profile_chrome"  # only used when cdp_url is empty
-headless = false                        # keep false: you may need to solve a CAPTCHA / OTP
-browser_channel = "chrome"              # only used when cdp_url is empty: "" = bundled Chromium, "chrome" or "msedge"
+cdp_url = "http://127.0.0.1:9222"        # your own Chrome started with start_chrome.bat (leave as is)
+browser_channel = "chrome"               # only used when cdp_url is empty
+profile_dir = "browser_profile_chrome"   # only used when cdp_url is empty
+headless = false                         # keep false: you may need to solve a CAPTCHA / OTP
 
 # ---------------------------------------------------------------- What to collect
-sort_by = "recent"                # "recent" or "helpful"
-reviewer_type = "all_reviews"     # "all_reviews" or "avp_only_reviews" (verified purchases only)
-max_reviews_per_product = 0       # 0 = no cap
-max_pages_per_product = 0         # 0 = no cap (a "page" = the first load + each "Show more" click)
-date_from = ""                    # e.g. "2025-01-01" (oldest review date to keep)
-date_to = ""                      # e.g. "2025-03-31" (newest review date to keep)
-# With a date range the app forces sort_by = "recent" and always starts from the top,
-# because it has to page past reviews newer than date_to before it reaches your range.
-stop_when_known = true            # on re-runs, stop once a whole batch of reviews is already stored
+sort_by = "recent"                       # "recent" or "helpful"
+reviewer_type = "all_reviews"            # "all_reviews" or "avp_only_reviews"
+star_slices = "five_star,four_star,three_star,two_star,one_star"
+expand_capped_slices = true              # capped star list -> also media-only and helpful-sort lists (extra pages)
+slice_cap_threshold = 95                 # a star list with this many reviews or more is treated as capped
+stop_when_known = true                   # ignored when a date range is set
+max_reviews_per_product = 0              # 0 = no cap (applies to every SKU)
+new_sku_max_reviews = 200                # SKUs with no stored reviews yet (0 = off). First-come across star tabs, so it skews the star mix; use 0 for date-range runs
+max_pages_per_product = 0                # 0 = no cap
+date_from = ""                           # e.g. "2026-07-01"
+date_to = ""                             # e.g. "2026-12-31"
 
-# ---------------------------------------------------------------- Pacing (seconds)
-page_delay_min = 4                # between "Show more" clicks inside one product
-page_delay_max = 9
-long_break_every_pages = 15       # extra break every N pages inside one product
-long_break_min = 15
-long_break_max = 22
+# ---------------------------------------------------------------- Parallel tabs
+parallel_tabs = 2                        # 1..5. Tabs share one pacing clock: request rate is set by page_delay, tabs only overlap page-load waits
 
-# Pause after each product depends on how much work it cost:
-#   a product that cost ONE page (no reviews, or nothing in your date range) -> product_delay_min..max
-#   every extra page it needed adds product_delay_per_page seconds, up to product_delay_cap.
-# Set product_delay_per_page = 0 to go back to one flat pause (min..max) for every product.
-product_delay_min = 6
-product_delay_max = 12
+# ---------------------------------------------------------------- Pacing (seconds) ~13 s per page overall
+page_delay_min = 3
+page_delay_max = 7
+long_break_every_pages = 20
+long_break_min = 10
+long_break_max = 18
+product_delay_min = 4
+product_delay_max = 8
 product_delay_per_page = 2
 product_delay_cap = 45
 
 # ---------------------------------------------------------------- Budgets (rolling windows)
-max_pages_per_hour = 150          # when reached, the app waits until the oldest page is more than an hour old
-max_pages_per_day = 800           # when reached, the run stops and saves what it has
+max_pages_per_hour = 300                 # needed to reach ~275 pages/hour
+max_pages_per_day = 2000                 # covers the ~1,650-2,000 page estimate
+max_run_hours = 6.0                      # stop after this many elapsed hours incl. breaks (0 = off). Use 7.0 to finish ~10,000
+
+# ---------------------------------------------------------------- Laptop
+keep_awake = true                        # Windows only: asks Windows not to sleep / turn off the display. Cannot beat a company lock policy or Win+L
 
 # ---------------------------------------------------------------- Batches
-max_products_per_session = 30     # BATCH SIZE: products per batch (0 = everything in one batch)
-batch_pause_minutes = 10          # the FULL hold between batches (0 = continue straight away)
-batch_pause_max_minutes = 0       # 0 = the hold is always exactly the line above; e.g. 15 = a random hold between the two
-# The hold shrinks when the batch used few pages: hold = full hold x (pages used / batch_pause_full_pages).
-# 100 means a batch needs 100 pages to earn the whole hold. 0 = always the whole hold.
-batch_pause_full_pages = 100
+max_products_per_session = 25            # products per batch
+batch_pause_minutes = 3                  # nine 10-minute holds would cost 90 minutes
+batch_pause_max_minutes = 0              # 0 = always exactly the line above
+batch_pause_full_pages = 100             # the hold shrinks when a batch used fewer pages than this
 
 # ---------------------------------------------------------------- Block handling
-captcha_wait_minutes = 10         # how long to wait for you to solve a CAPTCHA / OTP / sign-in
-max_consecutive_blocks = 3        # stop the whole run after this many blocks in a row
+captcha_wait_minutes = 10                # how long to wait for you to solve a CAPTCHA / OTP / sign-in
+max_consecutive_blocks = 3               # stop the whole run after this many blocks in a row
 
 # ---------------------------------------------------------------- Output
-include_totals_in_reviews = false # true = repeat total ratings / reviews on every review row
+include_totals_in_reviews = false
 db_path = "output/reviews.db"
 output_dir = "output"
-debug_dir = "debug"               # HTML of pages that returned no reviews is saved here
+debug_dir = "debug"
